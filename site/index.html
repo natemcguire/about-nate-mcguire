@@ -19,6 +19,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Nate McGuire's name and roles set around a rounded triangle.">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="me" href="https://www.linkedin.com/in/natemcguire/">
 <script type="application/ld+json">
@@ -47,16 +48,27 @@
       "@type": "Person",
       "@id": "https://natemcguire.com/#nate",
       "name": "Nate McGuire",
+      "givenName": "Nate",
+      "familyName": "McGuire",
       "url": "https://natemcguire.com/",
       "description": "Exited founder, staff software engineer and startup investor.",
       "jobTitle": "Staff Software Engineer",
       "knowsAbout": [
         "Software engineering",
+        "Software architecture",
+        "Engineering leadership",
         "Founding startups",
         "Startup investing"
       ],
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of Texas at Austin"
+      },
       "sameAs": [
-        "https://www.linkedin.com/in/natemcguire/"
+        "https://www.linkedin.com/in/natemcguire/",
+        "https://x.com/natemcguire",
+        "https://github.com/natemcguire",
+        "https://medium.com/@natemcguire"
       ]
     }
   ]
@@ -74,6 +86,7 @@ setTimeout(function () {
   if (!root.classList.contains("live")) root.classList.remove("js");
 }, 6000);
 </script>
+<script src="/theme.js"></script>
 <style>
 @font-face {
   font-family: "Bricolage Grotesque";
@@ -240,6 +253,72 @@ footer a:focus-visible {
 
 #sound .waves, #sound.on .cross { display: none; }
 #sound.on .waves { display: inline; }
+
+/* The menu that is not on show (see main.mjs): three more pages, set like the
+   words on the page and in its colours. */
+#menu {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-content: center;
+  gap: 0.55em;
+  padding: 24px 24px 72px;
+  background: var(--paper);
+  font-size: clamp(22px, 4vw, 30px);
+  line-height: 1.25;
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  animation: menu-in 0.16s ease-out;
+}
+
+#menu[hidden] { display: none; }
+
+/* Open, but the finger that opened it has not lifted yet. */
+#menu.arming { pointer-events: none; }
+
+#menu a, #menu button {
+  color: inherit;
+  border-radius: 4px;
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+}
+
+#menu a:hover, #menu button:hover { text-decoration-color: currentColor; }
+
+#menu a:focus-visible, #menu button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+#menu button {
+  position: absolute;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 17px;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+}
+
+.menu-open footer, .menu-open #sound, .menu-open #tilt { visibility: hidden; }
+
+@keyframes menu-in {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #menu { animation: none; }
+}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-MP2PD28L5S"></script>
 <script>
@@ -259,6 +338,12 @@ gtag("config", "G-MP2PD28L5S");
   for fun: <a href="https://apps.apple.com/us/app/hifi-radio/id6824175373">Hifi</a>,
   <a href="https://testflight.apple.com/join/rmyRz46M">FilmDeck</a>
 </footer>
+<nav id="menu" aria-label="More about Nate McGuire" hidden>
+  <a href="/about">About Nate McGuire</a>
+  <a href="/author">Author Nate McGuire</a>
+  <a href="/resume">Resume Nate McGuire</a>
+  <button type="button">close</button>
+</nav>
 <button id="tilt" type="button" hidden>tap to tilt</button>
 <button id="sound" type="button" aria-label="Sound" aria-pressed="false">
   <svg viewBox="0 0 24 24" aria-hidden="true">

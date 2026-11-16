@@ -1,6 +1,7 @@
 // The page: one line of text set around a rounded triangle that you can grab,
 // throw, bounce off the edges of the window, squash against them and pop. On a
-// phone, tilting and shaking the phone moves it too.
+// phone, tilting and shaking the phone moves it too. A menu that is not on show
+// leads to the about, author and resume pages.
 import {
   makeTriangle,
   outlinePose,
@@ -53,6 +54,8 @@ const SHAKE = 4; // a shake of the phone counts this many times more than its ti
 const STEADY = 0.2; // seconds of the phone's motion that are averaged to find which way is down
 const ARRIVE = 0.7; // seconds the triangle takes to grow from a dot when the page opens
 const ARRIVE_PAUSE = 0.3; // then it hangs this long before it drops
+const LONG_PRESS = 0.7; // seconds a finger rests on the background before the menu opens
+const KEY_HOLD = 3; // seconds the O key is held before it does
 const POP_DEPTH = 0.5; // squashed past this share of its depth...
 const POP_HOLD = 0.75; // ...for this long, it pops
 const POP_REST = 2.6; // seconds the words lie on the floor before they regroup
@@ -79,7 +82,14 @@ let modeSince = 0;
 let now = 0;
 let creep = 0; // how far the text has travelled around the outline, px
 let theme = 0;
-let ink = THEMES[0][1];
+try {
+  // The colours this tab was last showing (theme.js has already put them on the page).
+  const kept = THEMES.findIndex((pair) => pair.join(" ") === window.sessionStorage.getItem("colours"));
+  if (kept > 0) theme = kept;
+} catch {
+  // no storage: start from the first pair
+}
+let ink = THEMES[theme][1];
 let lastBounce = -1;
 let held = null; // { id, local, x, y }
 let pieces = []; // word bodies while popped
@@ -343,6 +353,7 @@ if (iconLink && window.fetch) {
     .then((response) => (response.ok ? response.text() : null))
     .then((drawing) => {
       iconDrawing = drawing;
+      if (theme) paintIcon(...THEMES[theme]);
     })
     .catch(() => {});
 }
@@ -354,6 +365,12 @@ const applyTheme = () => {
   document.documentElement.style.setProperty("--ink", text);
   if (themeMeta) themeMeta.setAttribute("content", paper);
   paintIcon(paper, text);
+  try {
+    // The other pages of the site open in the colours this one was showing.
+    window.sessionStorage.setItem("colours", `${paper} ${text}`);
+  } catch {
+    // they open in the first pair
+  }
 };
 
 const nextTheme = () => {
@@ -895,6 +912,7 @@ const askPhone = () => {
 document.addEventListener(
   "click",
   (event) => {
+    if (menu && menu.contains(event.target)) return; // a tap in the menu is on its way to another page
     if (phone.touched || (tiltButton && tiltButton.contains(event.target))) askPhone();
   },
   true,
@@ -948,6 +966,106 @@ for (const ending of ["pointerup", "pointercancel", "lostpointercapture"]) {
 window.addEventListener("blur", letGo);
 canvas.addEventListener("contextmenu", (event) => event.preventDefault());
 window.addEventListener("resize", layout);
+
+// ---------------------------------------------------------------- the hidden menu
+
+// Three more pages hang off a menu that is not on show. A finger resting on
+// the background, or the O key held down, brings it up.
+const menu = document.getElementById("menu");
+let menuOpen = false;
+let resting = null; // the finger being timed: { id, x, y, timer }
+let opener = null; // the finger that opened the menu and has not lifted yet
+let keyTimer = 0;
+
+const openMenu = () => {
+  if (!menu || menuOpen) return;
+  menuOpen = true;
+  menu.hidden = false;
+  document.documentElement.classList.add("menu-open");
+  sound.ding(0.25, theme + 4);
+};
+
+const closeMenu = () => {
+  if (!menuOpen) return;
+  menuOpen = false;
+  opener = null;
+  menu.hidden = true;
+  menu.classList.remove("arming");
+  document.documentElement.classList.remove("menu-open");
+};
+
+const stopResting = () => {
+  if (resting) clearTimeout(resting.timer);
+  resting = null;
+};
+
+// This runs after the canvas has had the press, so `held` already says
+// whether the finger took hold of the triangle. A finger on the triangle is
+// playing with it, however still it is.
+window.addEventListener("pointerdown", (event) => {
+  stopResting();
+  if (menuOpen && opener !== null && event.pointerId !== opener) {
+    opener = null; // the finger that opened the menu left without a word
+    menu.classList.remove("arming");
+  }
+  if (!menu || menuOpen || held || event.pointerType === "mouse" || !event.isPrimary) return;
+  if (event.target instanceof Element && event.target.closest("a, button")) return;
+  const id = event.pointerId;
+  const timer = setTimeout(() => {
+    resting = null;
+    // The finger is still down. Until it lifts, and a moment longer, the menu
+    // lets touches through, so that lifting the finger does not pick a page.
+    opener = id;
+    menu.classList.add("arming");
+    openMenu();
+  }, LONG_PRESS * 1000);
+  resting = { id, x: event.clientX, y: event.clientY, timer };
+});
+
+window.addEventListener("pointermove", (event) => {
+  if (!resting || event.pointerId !== resting.id) return;
+  if (Math.hypot(event.clientX - resting.x, event.clientY - resting.y) > 10) stopResting();
+});
+
+for (const ending of ["pointerup", "pointercancel"]) {
+  window.addEventListener(
+    ending,
+    (event) => {
+      if (resting && event.pointerId === resting.id) stopResting();
+      if (opener !== event.pointerId) return;
+      opener = null;
+      setTimeout(() => opener === null && menu.classList.remove("arming"), 350);
+    },
+    true,
+  );
+}
+
+const isO = (event) => event.key === "o" || event.key === "O";
+const dropKey = () => {
+  clearTimeout(keyTimer);
+  keyTimer = 0;
+};
+window.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") return closeMenu();
+  if (!isO(event) || event.repeat || menuOpen || keyTimer) return;
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  keyTimer = setTimeout(() => {
+    keyTimer = 0;
+    openMenu();
+    const first = menu && menu.querySelector("a");
+    if (first) first.focus();
+  }, KEY_HOLD * 1000);
+});
+window.addEventListener("keyup", (event) => isO(event) && dropKey());
+window.addEventListener("blur", dropKey);
+
+// A tap on a page's name goes there; a tap anywhere else puts the menu away.
+if (menu) {
+  menu.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element) || !event.target.closest("a")) closeMenu();
+  });
+}
+window.addEventListener("pagehide", closeMenu);
 
 // ---------------------------------------------------------------- go
 
