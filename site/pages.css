@@ -111,13 +111,9 @@ a:focus-visible {
 
 .quiet { opacity: 0.8; }
 
-/* Synthesized bold is muddy in this typeface, so emphasis is drawn instead. */
-strong {
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
-}
+/* The typeface has one weight here, and a synthesized bold is muddy in it. A
+   bold phrase in an article opens its paragraph, so its place carries it. */
+strong { font-weight: 500; }
 
 code {
   font: 0.86em/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
