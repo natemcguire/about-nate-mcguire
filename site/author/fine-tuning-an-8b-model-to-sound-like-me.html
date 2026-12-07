@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fine-tuning an 8B model to edit in my voice: Nate McGuire</title>
-<meta name="description" content="Notes from training Qwen3-8B on 16,000 old messages: strong voice results, subtle fact drops, and the verification gate that made it usable.">
+<meta name="description" content="I spent ten years sending client and team messages, got tired of AI rewriting me into a stranger, and trained Qwen3-8B on 16,000 of them.">
 <meta name="author" content="Nate McGuire">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://natemcguire.com/author/fine-tuning-an-8b-model-to-sound-like-me">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nate McGuire">
 <meta property="og:title" content="Fine-tuning an 8B model to edit in my voice">
-<meta property="og:description" content="Notes from training Qwen3-8B on 16,000 old messages: strong voice results, subtle fact drops, and the verification gate that made it usable.">
+<meta property="og:description" content="I spent ten years sending client and team messages, got tired of AI rewriting me into a stranger, and trained Qwen3-8B on 16,000 of them.">
 <meta property="og:url" content="https://natemcguire.com/author/fine-tuning-an-8b-model-to-sound-like-me">
 <meta property="og:image" content="https://natemcguire.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -34,7 +34,7 @@
       "@type": "Article",
       "@id": "https://natemcguire.com/author/fine-tuning-an-8b-model-to-sound-like-me#article",
       "headline": "Fine-tuning an 8B model to edit in my voice",
-      "description": "Notes from training Qwen3-8B on 16,000 old messages: strong voice results, subtle fact drops, and the verification gate that made it usable.",
+      "description": "I spent ten years sending client and team messages, got tired of AI rewriting me into a stranger, and trained Qwen3-8B on 16,000 of them.",
       "url": "https://natemcguire.com/author/fine-tuning-an-8b-model-to-sound-like-me",
       "mainEntityOfPage": "https://natemcguire.com/author/fine-tuning-an-8b-model-to-sound-like-me",
       "datePublished": "2026-12-07",
@@ -127,27 +127,27 @@ gtag("config", "G-MP2PD28L5S");
 <main>
 <h1>Fine-tuning an 8B model to edit in my voice</h1>
 <p class="quiet">by <a href="/author">Nate McGuire</a>, December 2026</p>
-<p>Notes from training Qwen3-8B on 16,000 old messages: strong voice results, subtle fact drops, and the verification gate that made it usable.</p>
+<p>I spent ten years sending client and team messages, got tired of AI rewriting me into a stranger, and trained Qwen3-8B on 16,000 of them.</p>
 <div class="prose">
-<p>Prompting a frontier model to write in my voice kept missing the mark. Even with a detailed style guide, the outputs ran about 25% longer than what I actually write and had the wrong tone on external sign-offs.</p>
-<p>I wanted to see if a small fine-tuned model could handle one narrow step: take a complete draft from a frontier model and rewrite it to sound like me. It only edits. It keeps every name, date, number, link, and ask, and adds nothing.</p>
+<p>I use AI all day for code and side projects, and for a while I kept trying to use it to draft routine emails and replies too. Every single time, I ended up sitting there for five minutes deleting words. Even when I gave a frontier model a detailed style guide with real examples of how I write, the draft came back about 25% too long, too polite, and signed off in a way I would never send to a client or a teammate.</p>
+<p>After enough rounds of tweaking system prompts, I realized I was sitting on an obvious dataset. I ran a software studio for ten years, and from an internal project tool we built during those years I still had a private archive of roughly 16,000 real messages I actually sent. Half were relaxed team threads. Half were client and vendor messages where you want to be clear, polite, and direct.</p>
+<p>So over a weekend I decided to test a narrow idea: let a frontier model keep doing the thinking and drafting, and train a small 8B model to do one job at the end. Take a finished draft and rewrite it so it sounds like me, without changing a single fact. Keep every name, date, number, link, and ask, and add nothing.</p>
 
-<h2>Building the dataset</h2>
-<p>From running my previous company, I had a private archive of about 16,000 messages I actually sent. I split them into two registers: <code>internal</code> for team threads and <code>external</code> for clients and vendors. Messages from 2021 onward got double weight. I held out 300 messages from separate threads so nothing from those threads entered training or retrieval prompts.</p>
-<p>The catch with training a voice editor is that you only have the outputs (what I sent). You do not have the bloated drafts a user would pass in as inputs.</p>
-<p>If you ask a model to convert my real messages directly into generic prose, phrasing leaks across and the fine-tune learns to copy instead of rewrite. I split synthetic input generation into two separate calls instead:</p>
+<h2>The first snag: I only had the answers</h2>
+<p>Once I started prepping the archive, I hit an annoying data problem right away. I had 16,000 real outputs (the messages I actually sent), and zero inputs (the wordy AI drafts someone would hand to my editor).</p>
+<p>My first instinct was to ask an LLM to rewrite each of my old messages into generic AI prose and flip the pair around for training. That fails quietly. When the model sees your real wording while generating the synthetic input, your sentence structure leaks into the input, and the fine-tuned model learns to copy instead of edit.</p>
+<p>To keep the inputs honest, I split synthetic generation into two separate calls:</p>
 <ul>
-  <li>First call: extract a neutral fact sheet from each real message.</li>
-  <li>Second call: give only the fact sheet to a separate model call, with no access to my original wording, and generate a draft in a mix of styles (default, warm, terse, bulleted, email).</li>
+  <li>First call: read my real message and pull out a dry, neutral fact sheet.</li>
+  <li>Second call: hand only that fact sheet to a fresh call, with zero access to my original message, and generate a draft in a rotating mix of styles (default, warm, terse, bulleted, email).</li>
 </ul>
-<p>That produced clean pairs of AI-style drafts mapped to how I actually wrote those same facts. I trained a Qwen3-8B model with QLoRA (r=16, alpha=32, loss on the assistant turn only, thinking off) on a rented GPU pod and deployed the weights to a private vLLM serverless endpoint.</p>
+<p>I also split the archive into two registers: <code>internal</code> for people I know well and <code>external</code> for clients, vendors, and anything forwardable. Newer messages from 2021 onward got double weight. Before touching training, I pulled 300 messages from completely separate threads into a holdout set so those threads never entered training or prompt examples.</p>
+<p>From there, the training run itself was straightforward. I spun up a rented GPU pod, fine-tuned Qwen3-8B with QLoRA (r=16, alpha=32, loss on the assistant turn only, thinking off), and put the resulting weights on a private vLLM serverless endpoint that scales down to zero when I am not using it.</p>
 
-<h2>Eval setup and the first two runs</h2>
-<p>I set two ship gates on 298 held-out messages (150 internal, 148 external):</p>
-<ul>
-  <li>Beat a frontier model using my written style guide in blind voice A/B tests.</li>
-  <li>Keep all facts intact on at least 98% of messages.</li>
-</ul>
+<h2>Great voice, broken facts</h2>
+<p>Before running any evals, I forced myself to write down a real ship gate on 298 held-out messages (150 internal, 148 external). The 8B model had to beat a frontier model prompted with my full style guide in blind voice A/B tests, and it had to preserve every fact on at least 98% of messages.</p>
+<p>When the first run came back after 3 epochs (<code>r2</code>), the voice results surprised me. Blind judges picked the 8B model over the prompted frontier model 266 to 32 across both registers. Its median length matched my real messages dead-on at 1.00x, while the prompted frontier model ran at 1.25x. It even matched my external sign-off 86% of the time compared to 52% for the frontier model.</p>
+<p>Then I looked at the fact column: 83.2%. Nowhere close to 98%.</p>
 <div class="table-wrap">
 <table>
   <thead>
@@ -169,30 +169,29 @@ gtag("config", "G-MP2PD28L5S");
   </tbody>
 </table>
 </div>
-<p>On <code>r2</code>, the 8B model won voice A/B 266 to 32 and matched my real message length at 1.00x. It failed the fact gate at 83.2%. Validation loss had already bottomed around 0.85 epochs, so 3 epochs overfit. Out of 50 failures, 49 were dropped facts (where something lived, what a link pointed to, or a second question).</p>
-<p>Inspecting the data showed why. In about 22% of training pairs, the synthetic draft included small details that my real message never contained. That trained the model to trim facts when shortening text.</p>
-<p>For <code>r4</code>, I removed those 22% of pairs and trained for 1 epoch. Fact retention rose to 87.9% and voice stayed at 260 to 32. Still short of 98%.</p>
-<p>The remaining 36 misses were small edits that matter in real messages: dropping a reason clause, turning a question into a statement, changing a request to one person into "we", or replacing a specific noun ("the export") with "This". Only 2 of those 36 failed under the prompted frontier baseline.</p>
+<p>Reading through the 50 failures pointed straight at two bugs. First, validation loss had already bottomed out around 0.85 epochs, so 3 epochs had overfit. Second, 49 of those 50 misses were dropped details: where a file lived, what a link pointed to, or a second question tucked at the end. When I inspected the synthetic pairs, roughly 22% of the generated drafts had padded in extra little details that my real short message never had. Without meaning to, I had trained the 8B model that deleting details was part of my style.</p>
+<p>I filtered out those 22% of leaky pairs and ran a single epoch (<code>r4</code>). Voice stayed lopsided at 260 to 32, length sat right around 1.03x to 1.07x, and fact preservation climbed to 87.9%. Still under 98%, so I still refused to wire it into anything I actually send.</p>
+<p>Looking at the remaining 36 misses made it easy to see why. None of them were wild hallucinations. They were small, quiet edits that cause real confusion at work: dropping a reason clause, turning a question into a statement, turning a request aimed at one person into "we", or shortening "the export" to "This". Only 2 of those 36 tripped up the prompted frontier model.</p>
 
-<h2>Adding a fact-check gate</h2>
-<p>An 8B model handles style well and fact retention poorly, so I split the work. Every 8B rewrite now runs through a fact check against the original draft covering names, numbers, dates, links, certainty, who is being asked, options, and qualifiers.</p>
-<p>If the check flags anything, or if the serverless endpoint is cold or times out, the pipeline discards the 8B rewrite and uses a prompted fallback under explicit fact-retention rules. The fallback goes through the same check, with up to two repair rounds if needed.</p>
-<p>The first guarded run hit 94.0% (18 misses out of 298) while keeping 70% of the 8B rewrites. Ten of those 18 misses came from the fallback itself turning suggestions into decisions or turning an individual request into "we". Eight were small drops the first check missed (a task title, the word "directly").</p>
-<p>Tightening the check rules and putting the fallback through the same repair loop brought the combined path to 298 of 298 on the holdout. Under that same strict judge, the prompted frontier model alone scored 90.3%, and the unchecked 8B model scored 85.6%.</p>
+<h2>Splitting style from verification</h2>
+<p>At that point I stopped trying to train an 8B model to be careful and split the job. Let the 8B model handle style, and put a strict fact check right after it comparing the rewrite against the original draft for names, numbers, dates, links, certainty, who is being asked, options, and qualifiers.</p>
+<p>If the checker flags anything, or if the serverless GPU is asleep or times out, the pipeline throws out the 8B rewrite and hands the draft to a prompted fallback under explicit keep-the-facts rules. That fallback runs through the exact same checker, with up to two repair rounds if anything slips.</p>
+<p>My first pass at this guarded path hit 94.0% (18 misses out of 298) while keeping 70% of the 8B rewrites. The funny finding from reading those 18 misses was that 10 of them came from the plain fallback itself softening suggestions into decisions or turning an individual request into "we". Eight were small drops the first checker let past, like a task title or the word "directly".</p>
+<p>Once I tightened the check rules and put the fallback inside the same repair loop, the combined path hit 298 of 298 on the holdout. Under that same stricter judge, the prompted frontier model alone scored 90.3%, and the unchecked 8B model scored 85.6%.</p>
 
-<h2>The trade-offs</h2>
-<p>The strict gate has clear costs:</p>
+<h2>What it actually costs in practice</h2>
+<p>Hitting 298 of 298 sounds clean on paper, so here are the trade-offs I actually live with when using it:</p>
 <ul>
-  <li>The 8B rewrite ships on 48% of messages (142 of 298), down from 70% under the looser check. Of the 156 rewrites sent to the fallback, the eval judge would have passed 113 of them.</li>
-  <li>Fallback messages run longer (1.23x my real length) and match my usual external sign-off less often (68% vs 86%).</li>
-  <li>The 100% holdout number is slightly optimistic for unseen traffic. The tighter rules are general, though I wrote them after reading the first guarded run's 18 misses on these same 298 messages. In a spot check on five fresh drafts, one 8B rewrite passed directly, one timed out cleanly to fallback, and three were caught for minor slips ("the export" to "This", an individual ask turned into "we", and a dropped "let me know what you think").</li>
-  <li>Because the vLLM worker scales to zero to avoid paying for an idle GPU, cold start takes 1 minute 55 seconds. Warm calls take 2 seconds.</li>
-  <li>The register switch is still weak when the input draft looks like a formal email. Asking for an <code>internal</code> rewrite of a draft starting with "Hi Sam" and ending with "Thanks, Nate" often keeps both.</li>
+  <li>The tighter gate throws out 52% of the 8B model's rewrites, so my fine-tuned voice ships on 48% of messages (142 of 298), down from 70% under the looser check. Of the 156 rewrites sent to the fallback, the eval judge would have passed 113 of them.</li>
+  <li>When the fallback takes over, it stays closer to the input draft to stay safe, so those messages stretch back out to 1.23x my real length and miss my usual external sign-off more often (68% vs 86%).</li>
+  <li>I do not expect a literal 100% on brand-new messages. The check rules are general, though I tightened them after reading the first guarded run's 18 misses on those same 298 messages. In a live spot check on five fresh drafts, one 8B rewrite went straight through, one timed out cleanly to fallback, and three got caught for minor slips ("the export" turned into "This", an individual ask turned into "we", and a dropped "let me know what you think").</li>
+  <li>Because the vLLM worker scales to zero so I am not paying for an idle GPU, waking it up cold takes 1 minute 55 seconds. Once warm, calls take 2 seconds.</li>
+  <li>The register switch still leaks when the input draft looks like a formal email. Asking for an <code>internal</code> edit of a draft that starts with "Hi Sam" and ends with "Thanks, Nate" often keeps both.</li>
 </ul>
 
-<h2>Where it lands</h2>
-<p>A small 8B fine-tune picks up cadence, length, and tone better than a long style prompt on a frontier model. On the rewrites that cleared the gate, blind judges preferred the 8B output 99 to 13 (with 5 ties).</p>
-<p>On its own, it drops too many details to trust with real emails. Pairing it with a strict check and a verified fallback made it usable today, even if it discards half its own work. Getting that 48% pass rate higher probably takes cleaner pairs or a larger base model. For now, it works well enough that I actually use it.</p>
+<h2>Where it ended up</h2>
+<p>Even with all the friction, I actually use this now. On the rewrites that clear the gate, blind judges still preferred the 8B model 99 to 13 (with 5 ties) over a prompted frontier model. A tiny fine-tune picks up your real length and rhythm in a way a three-page prompt never quite does, as long as you do not trust it alone with facts.</p>
+<p>Getting that 48% pass rate higher is mostly a cleaner-data or larger-base-model project for another weekend. For now, it handles the boring editing pass well enough that I spend a lot less time deleting words from my own emails.</p>
 </div>
 <p><a href="/author">More writing by Nate McGuire</a></p>
 </main>
