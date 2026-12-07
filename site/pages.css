@@ -136,6 +136,27 @@ code {
 .prose ul { padding-left: 1.2em; }
 .prose li { margin: 0 0 0.45em; }
 
+.table-wrap {
+  overflow-x: auto;
+  margin: 1.25em 0;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85em;
+  line-height: 1.4;
+}
+
+.prose th, .prose td {
+  padding: 0.45em 0.6em;
+  text-align: left;
+  border-bottom: 1px solid currentColor;
+  white-space: nowrap;
+}
+
+.prose th { opacity: 0.8; font-weight: 500; }
+
 /* The foot of the page reads like the home page's: a short line of links. */
 .more {
   padding-top: 20px;
