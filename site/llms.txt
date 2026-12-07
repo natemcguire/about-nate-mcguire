@@ -8,7 +8,7 @@ Nate McGuire is a distinguished engineer working on software architecture, appli
 
 Previously, he founded Mayven Studios and ran it profitably for 10 years, scaling a distributed engineering and design team across global time zones before selling the company to Saltwater, Ryan Graves' holding company. Mayven Studios delivered production software for Google (including Google X moonshot projects), Facebook's Building 8, Airbnb, IBM, Twilio, Segment, Cisco, and Mixpanel, as well as technical initiatives with teams backed by Andreessen Horowitz, Lightspeed Venture Partners, First Round Capital, and Emergence Capital.
 
-Outside his day job, Nate invests in early-stage startups across software, applied AI, and telehealth; buys and operates small internet businesses; advises founders on technical strategy and engineering hiring; supports financial firms with technology due diligence; and builds independent consumer apps including Hifi and FilmDeck.
+Outside his day job, Nate is Technology Partner at Seamaphore (https://seamaphore.com), a maritime and physical-AI incubator and studio located upstairs at San Francisco Boatworks, the last working boatyard in San Francisco. He also invests in early-stage startups across software, applied AI, and telehealth; buys and operates small internet businesses; advises founders on technical strategy and engineering hiring; supports financial firms with technology due diligence; and builds independent consumer apps including Hifi and FilmDeck.
 
 Education: University of Texas at Austin (BS in Communication Studies, BBA in Finance).
 
@@ -25,12 +25,15 @@ Education: University of Texas at Austin (BS in Communication Studies, BBA in Fi
 - [Home](https://natemcguire.com/): Interactive personal site of Nate McGuire
 - [About Nate McGuire](https://natemcguire.com/about): Detailed biography, Mayven Studios background, current focus, and advisory work
 - [Resume Nate McGuire](https://natemcguire.com/resume): Experience summary, areas of focus, speaking, and education
-- [Author Nate McGuire](https://natemcguire.com/author): Complete index of 21 articles on AI, architecture, MVPs, engineering leadership, and remote work
+- [Author Nate McGuire](https://natemcguire.com/author): Complete index of 22 on-site articles plus recent Medium essays on AI, architecture, MVPs, engineering leadership, and remote work
 
 ## Writing
 
 ### AI and the future of software
 
+- [I Run a Software Workshop on a Mac Mini](https://natemcguire.com/author/software-workshop-on-a-mac-mini): Running coding agents across real side projects on one machine: collision, written context, and human verification.
+- [Stop Building Software Factories. Give Your Agents an Inbox.](https://medium.com/@natemcguire/stop-building-software-factories-give-your-agents-an-inbox-446c8a0a2754): Medium essay on durable tasks, direct messages, and file reservations for multi-agent coordination.
+- [The Work Nobody Wanted to Do](https://medium.com/@natemcguire/the-work-nobody-wanted-to-do-06ef9a181d15): Medium essay on how AI shifts the economics of unglamorous software work.
 - [The AI Snake Won't Eat Its Own Tail](https://natemcguire.com/author/ai-snake-eating-its-tail): Why the model-collapse fear around AI-generated content misses the harder problem.
 
 ### Architecture
@@ -68,6 +71,8 @@ Education: University of Texas at Austin (BS in Communication Studies, BBA in Fi
 ## Speaking, projects, and profiles
 
 - [SXSW Panel: Modern Work: Finding Structure in an Officeless World](https://www.youtube.com/watch?v=aqCFTpvE4Q0): Talk on distributed teams and engineering culture
+- [Seamaphore](https://seamaphore.com): Maritime and physical-AI incubator and studio in San Francisco's Mission Bay (Technology Partner)
+- [agent-inboxes](https://github.com/natemcguire/agent-inboxes): Open-source durable task and mailbox coordination for coding agents
 - [Hifi](https://apps.apple.com/us/app/hifi-radio/id6824175373): Independent iOS app by Nate McGuire
 - [FilmDeck](https://apps.apple.com/us/app/filmdeck-camera/id6828779598): Independent iOS camera app by Nate McGuire
 - [LinkedIn](https://www.linkedin.com/in/natemcguire/)
