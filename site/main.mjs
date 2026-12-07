@@ -17,7 +17,7 @@ import {
   phoneToScreen,
 } from "./physics.mjs";
 
-const TEXT = "nate mcguire — exited founder, staff software engineer, startup investor";
+const TEXT = "nate mcguire — exited founder, distinguished engineer, startup investor";
 const FONT = '500 100px "Bricolage Grotesque", "Helvetica Neue", Helvetica, Arial, sans-serif';
 
 // Background and text colour pairs. Each bounce moves to the next one.
