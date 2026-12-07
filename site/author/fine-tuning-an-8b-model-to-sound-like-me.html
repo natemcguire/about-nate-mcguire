@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>I Fine-Tuned an 8B Model to Sound Like Me: Nate McGuire</title>
+<meta name="description" content="A Qwen3-8B model trained on 16,000 of my own old messages beat a frontier model 260 to 32 on voice, kept dropping facts, and needed a strict verifier gate to ship.">
+<meta name="author" content="Nate McGuire">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://natemcguire.com/author/fine-tuning-an-8b-model-to-sound-like-me">
+<meta name="theme-color" content="#1e4d3a">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nate McGuire">
+<meta property="og:title" content="I Fine-Tuned an 8B Model to Sound Like Me. It Nailed the Voice and Kept Dropping Facts.">
+<meta property="og:description" content="A Qwen3-8B model trained on 16,000 of my own old messages beat a frontier model 260 to 32 on voice, kept dropping facts, and needed a strict verifier gate to ship.">
+<meta property="og:url" content="https://natemcguire.com/author/fine-tuning-an-8b-model-to-sound-like-me">
+<meta property="og:image" content="https://natemcguire.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nate McGuire's name and roles set around a rounded triangle.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="me" href="https://www.linkedin.com/in/natemcguire/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://natemcguire.com/#site",
+      "url": "https://natemcguire.com/",
+      "name": "Nate McGuire"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://natemcguire.com/author/fine-tuning-an-8b-model-to-sound-like-me#article",
+      "headline": "I Fine-Tuned an 8B Model to Sound Like Me. It Nailed the Voice and Kept Dropping Facts.",
+      "description": "A Qwen3-8B model trained on 16,000 of my own old messages beat a frontier model 260 to 32 on voice, kept dropping facts, and needed a strict verifier gate to ship.",
+      "url": "https://natemcguire.com/author/fine-tuning-an-8b-model-to-sound-like-me",
+      "mainEntityOfPage": "https://natemcguire.com/author/fine-tuning-an-8b-model-to-sound-like-me",
+      "datePublished": "2026-12-07",
+      "articleSection": "AI & the future of software",
+      "image": "https://natemcguire.com/og-image.png",
+      "isPartOf": {
+        "@id": "https://natemcguire.com/#site"
+      },
+      "author": {
+        "@id": "https://natemcguire.com/#nate"
+      },
+      "publisher": {
+        "@id": "https://natemcguire.com/#nate"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Nate McGuire",
+          "item": "https://natemcguire.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Author Nate McGuire",
+          "item": "https://natemcguire.com/author"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "I Fine-Tuned an 8B Model to Sound Like Me",
+          "item": "https://natemcguire.com/author/fine-tuning-an-8b-model-to-sound-like-me"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://natemcguire.com/#nate",
+      "name": "Nate McGuire",
+      "givenName": "Nate",
+      "familyName": "McGuire",
+      "url": "https://natemcguire.com/",
+      "description": "Exited founder, distinguished engineer and startup investor.",
+      "jobTitle": "Distinguished Engineer",
+      "knowsAbout": [
+        "Applied AI",
+        "Software architecture",
+        "Distributed systems",
+        "Software engineering",
+        "Engineering leadership",
+        "API design",
+        "Founding startups",
+        "Startup investing",
+        "Technology due diligence"
+      ],
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of Texas at Austin"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/natemcguire/",
+        "https://x.com/natemcguire",
+        "https://github.com/natemcguire",
+        "https://medium.com/@natemcguire"
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pages.css">
+<script src="/theme.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MP2PD28L5S"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+gtag("js", new Date());
+gtag("config", "G-MP2PD28L5S");
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="/" aria-label="Nate McGuire, home page"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10.11 42.56L26.18 14.72A6.72 6.72 0 0 1 37.82 14.72L37.82 14.72L53.89 42.56A6.72 6.72 0 0 1 48.07 52.64L48.07 52.64L15.93 52.64A6.72 6.72 0 0 1 10.11 42.56Z" stroke-dasharray="8.76 11.20 20.42 11.20 16.53 11.20 24.31 11.20 12.64 11.20" stroke-dashoffset="-5.60" transform="rotate(-14 32 32)"/></svg></a>
+</header>
+<main>
+<h1>I Fine-Tuned an 8B Model to Sound Like Me. It Nailed the Voice and Kept Dropping Facts.</h1>
+<p class="quiet">by <a href="/author">Nate McGuire</a>, December 2026</p>
+<p>A tiny QLoRA model trained on 16,000 of my own old messages beat a prompted frontier model 260 to 32 on voice, failed my 98% fact gate twice, and only shipped after I put a paranoid checker in front of it that throws away half its work.</p>
+<div class="prose">
+<p>If you use an LLM to draft emails or messages, you already know the tell. You write a long style guide ("be direct, skip the throat-clearing, no em dashes, sound like a human") and hand it to a frontier model, and it still comes back reading like a polite consultant who drinks too much sparkling water. It runs 25% longer than anything you would actually type, signs off strangely, and softens every sharp corner.</p>
+<p>I got tired of fighting prompts and decided to see if a small fine-tuned model could do just one narrow job: take a complete draft that a frontier model already wrote and rewrite it into my actual voice without changing a single fact.</p>
+<p>Not compose from scratch. Just edit. Keep every name, date, number, link, and ask. Add nothing, drop nothing.</p>
+<p>The short version: an 8B model destroyed a prompted frontier model on voice. And I still couldn't ship it without throwing away half of what it produced.</p>
+
+<h2>Building a dataset when you only have the answers</h2>
+<p>From running my old software studio and building internal tools around it, I happened to have a private corpus of about 16,000 real messages I had actually sent over the years. I split them into two registers: <code>internal</code> (team threads, relaxed) and <code>external</code> (clients and vendors, clear and forwardable). Newer messages got weighted double, and 300 messages from completely separate threads went straight into a holdout bucket that never touched training or retrieval examples.</p>
+<p>The tricky part of training a voice editor is that you only have the outputs (what I really sent). You do not have the inputs (the bloated AI draft someone would feed into it).</p>
+<p>If you ask an LLM to "rewrite Nate's real message into generic AI prose" to synthesize training inputs, you accidentally leak your phrasing into the input, and the fine-tuned model learns to copy instead of edit. So we ran a two-step synthetic pipeline instead:</p>
+<p>1. First pass: extract a dry, neutral fact sheet from each real message.</p>
+<p>2. Second pass: hand only that fact sheet to a separate model call, with zero sight of my original wording, and ask it to write a normal AI draft in a mix of styles (default, warm, terse, bulleted, formal email).</p>
+<p>Now every training pair was an authentic "AI draft from facts -> how Nate actually said those exact facts." Then we trained a Qwen3-8B model with QLoRA (rank 16, alpha 32, loss on the assistant turn only, thinking turned off) on a GPU pod and put the weights behind a private scale-to-zero vLLM endpoint.</p>
+
+<h2>Crushing the voice test and failing the ship gate</h2>
+<p>Before running evals, I set two ship gates on 298 held-out messages (150 internal, 148 external): the fine-tuned 8B model had to beat a frontier model using my full written style guide in blind voice A/B tests, and it had to preserve facts on at least 98% of messages.</p>
+<p>The first real run (3 epochs) was hilarious and frustrating in equal measure.</p>
+<p>On voice, it wasn't even close. Blind judges picked the 8B model over the prompted frontier model <strong>135 to 15</strong> on internal messages and <strong>131 to 17</strong> on external messages. Its median length matched my real messages dead-on (1.00x vs 1.25x for the frontier model). It even nailed how I end external messages 86% of the time, compared to 52% for the frontier model.</p>
+<p>On facts, it scored <strong>83.2%</strong>. Hard fail.</p>
+<p>Looking at the failures made two bugs obvious right away. First, validation loss had already bottomed out around 0.85 epochs, so training for 3 epochs had overfit hard. Second, 49 of the 50 failures were quiet drops: the model clipped where something lived, what a link showed, or a secondary question. Part of the reason was our own synthetic dataset: in roughly 22% of training pairs, the synthetic AI drafter had padded in a little extra context that my real short message never included, accidentally teaching the 8B model that trimming details was part of my style.</p>
+<p>So we scrubbed those 22% leaky pairs and retrained for just 1 epoch. Voice stayed lopsided: <strong>260 wins to 32</strong> against the prompted frontier model, with length at 1.03x to 1.07x real. Fact preservation climbed to <strong>87.9%</strong>.</p>
+<p>Still failed the 98% gate. And the remaining 36 misses were exactly the kind of tiny edits that get you in trouble at work: dropping a reason clause, turning a question into a statement, turning a request aimed at one person into "we", or replacing a specific noun ("the export") with "This." Only 2 of those 36 tripped up the prompted frontier baseline.</p>
+
+<h2>Making it ship by throwing half of it away</h2>
+<p>At that point I had a choice: chase more training data and a bigger base model, or stop asking a tiny style specialist to double as a truth engine.</p>
+<p>I put a fact-check gate directly in front of the 8B model's output. Every rewrite gets checked against the original draft for names, numbers, dates, links, who is being asked, qualifiers, options, and whether a question stayed a question. If the check flags anything (or if the scale-to-zero GPU endpoint is cold or timed out), the 8B rewrite gets thrown out and a guarded frontier fallback rewrites the draft under strict fact-retention rules, running through the same check with up to two repair rounds.</p>
+<p>The first version of that guarded path hit <strong>94.0%</strong> (18 misses out of 298) while keeping 70% of the 8B model's rewrites. Ten of those 18 misses actually came from the plain fallback turning suggestions into decisions or turning an ask to one person into "we", and eight were small drops the first check let slip (like a task title or the word "directly").</p>
+<p>Tightening the check rules and putting the fallback under the exact same verification loop moved the whole system to <strong>298 of 298 (100%)</strong> on the holdout, compared to 90.3% for the prompted frontier model on its own and 85.6% for the unchecked 8B model.</p>
+
+<h2>The honest cost</h2>
+<p>That 100% headline comes with three caveats I would want to hear if someone else showed me this table.</p>
+<p>First, the paranoid check is expensive in style. My fine-tuned 8B rewrite now ships on <strong>48% of messages</strong> (142 of 298), down from 70% under the looser check. Of the 156 rewrites it sent to the fallback, the eval judge would actually have passed 113 of them. Because the fallback plays it safe by staying closer to the draft, those fallback messages stretch back out to 1.23x my real length and miss my usual external sign-off more often (68% vs 86%).</p>
+<p>Second, do not believe "100%" on brand-new traffic. The tightened check rules are general (certainty, who is asked, options, specifics, qualifiers, titles, quoted text), but we wrote them after reading the first guarded run's 18 misses on those exact 298 messages. On fresh messages outside the holdout, real-world accuracy will sit a little under 100%. In a live spot check on five new drafts, the gate passed one 8B rewrite, gracefully fell back on a forced timeout, and caught three subtle slips ("the export" turned into "This", a request turned into "we", and a dropped "let me know what you think").</p>
+<p>Third, small real-world warts are still there. Because the vLLM endpoint scales to zero so I am not paying for an idle GPU, a cold start takes <strong>1 minute 55 seconds</strong> (warm calls take <strong>2 seconds</strong>). And the register switch still leaks when the input draft looks like a formal email: asking for an <code>internal</code> rewrite of a draft starting with "Hi Sam" and ending with "Thanks, Nate" often keeps "Hi Sam" and "Thanks, Nate."</p>
+
+<h2>What I actually took away from this</h2>
+<p>An 8B fine-tune is weirdly good at capturing rhythm, length, and tone that a frontier model with a three-page prompt still gets slightly wrong. In blind comparisons of the rewrites that cleared the gate, judges still preferred the 8B model <strong>99 to 13</strong> (with 5 ties).</p>
+<p>It is just terrible at being the sole guarantor of faithfulness. Separating style (small fine-tuned model) from fact verification (strict checker plus repaired fallback) worked far better than trying to prompt one giant model into sounding like me or trying to fine-tune a small model into never dropping a clause.</p>
+<p>Right now the setup beats a frontier model on voice nearly 8 to 1, throws away half its own rewrites out of paranoia, and takes two minutes to wake up when it is cold. Raising that 48% pass rate will take cleaner pairs or a slightly larger base model. Even with the warts, it is the only thing I have built that actually sounds like me without quietly rewriting what I promised someone in an email.</p>
+</div>
+<p><a href="/author">More writing by Nate McGuire</a></p>
+</main>
+<footer class="more">
+  more: <a href="/about">About Nate McGuire</a>, <a href="/author">Author Nate McGuire</a>, <a href="/resume">Resume Nate McGuire</a>
+</footer>
+</body>
+</html>
