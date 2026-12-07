@@ -25,13 +25,12 @@ Education: University of Texas at Austin (BS in Communication Studies, BBA in Fi
 - [Home](https://natemcguire.com/): Interactive personal site of Nate McGuire
 - [About Nate McGuire](https://natemcguire.com/about): Detailed biography, Mayven Studios background, current focus, and advisory work
 - [Resume Nate McGuire](https://natemcguire.com/resume): Experience summary, areas of focus, speaking, and education
-- [Author Nate McGuire](https://natemcguire.com/author): Complete index of 22 on-site articles plus recent Medium essays on AI, architecture, MVPs, engineering leadership, and remote work
+- [Author Nate McGuire](https://natemcguire.com/author): Complete index of 21 on-site articles plus recent Medium essays on AI, architecture, MVPs, engineering leadership, and remote work
 
 ## Writing
 
 ### AI and the future of software
 
-- [Fine-tuning an 8B model to edit in my voice](https://natemcguire.com/author/fine-tuning-an-8b-model-to-sound-like-me): I spent ten years sending client and team messages, got tired of AI rewriting me into a stranger, and trained Qwen3-8B on 16,000 of them.
 - [Stop Building Software Factories. Give Your Agents an Inbox.](https://medium.com/@natemcguire/stop-building-software-factories-give-your-agents-an-inbox-446c8a0a2754): Medium essay on durable tasks, direct messages, and file reservations for multi-agent coordination.
 - [The Work Nobody Wanted to Do](https://medium.com/@natemcguire/the-work-nobody-wanted-to-do-06ef9a181d15): Medium essay on how AI shifts the economics of unglamorous software work.
 - [The AI Snake Won't Eat Its Own Tail](https://natemcguire.com/author/ai-snake-eating-its-tail): Why the model-collapse fear around AI-generated content misses the harder problem.

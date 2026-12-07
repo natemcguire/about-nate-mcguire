@@ -51,4 +51,5 @@
 /writing    /author  301
 /writing/*  /author  301
 /blog/*     /author  301
-/author/software-workshop-on-a-mac-mini  /author/fine-tuning-an-8b-model-to-sound-like-me  301
+/author/software-workshop-on-a-mac-mini  /author  301
+/author/fine-tuning-an-8b-model-to-sound-like-me  /author  301
