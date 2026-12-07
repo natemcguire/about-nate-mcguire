@@ -1,0 +1,77 @@
+# Nate McGuire
+
+> Distinguished engineer, exited founder, startup investor, and technology advisor based in Alexandria, Virginia, after 15 years in San Francisco and the Bay Area. Works hands-on across software architecture, applied AI, distributed systems, and engineering leadership.
+
+## Overview
+
+Nate McGuire is a distinguished engineer working on software architecture, applied AI systems, and engineering leadership for high-volume, regulated platforms.
+
+Previously, he founded Mayven Studios and ran it profitably for 10 years, scaling a distributed engineering and design team across global time zones before selling the company to Saltwater, Ryan Graves' holding company. Mayven Studios delivered production software for Google (including Google X moonshot projects), Facebook's Building 8, Airbnb, IBM, Twilio, Segment, Cisco, and Mixpanel, as well as technical initiatives with teams backed by Andreessen Horowitz, Lightspeed Venture Partners, First Round Capital, and Emergence Capital.
+
+Outside his day job, Nate invests in early-stage startups across software, applied AI, and telehealth; buys and operates small internet businesses; advises founders on technical strategy and engineering hiring; supports financial firms with technology due diligence; and builds independent consumer apps including Hifi and FilmDeck.
+
+Education: University of Texas at Austin (BS in Communication Studies, BBA in Finance).
+
+## Core expertise
+
+- Software architecture and distributed systems for regulated, high-volume platforms
+- Applied AI, production agent workflows, and developer platforms
+- Engineering leadership, organizational design, and remote-first team scale
+- API design, MVPs, and aligning engineering investment with business outcomes
+- Startup investing, small internet business acquisitions, and technology due diligence
+
+## Site pages
+
+- [Home](https://natemcguire.com/): Interactive personal site of Nate McGuire
+- [About Nate McGuire](https://natemcguire.com/about): Detailed biography, Mayven Studios background, current focus, and advisory work
+- [Resume Nate McGuire](https://natemcguire.com/resume): Experience summary, areas of focus, speaking, and education
+- [Author Nate McGuire](https://natemcguire.com/author): Complete index of 21 articles on AI, architecture, MVPs, engineering leadership, and remote work
+
+## Writing
+
+### AI and the future of software
+
+- [The AI Snake Won't Eat Its Own Tail](https://natemcguire.com/author/ai-snake-eating-its-tail): Why the model-collapse fear around AI-generated content misses the harder problem.
+
+### Architecture
+
+- [Microservices Aren't the Answer, Conway's Law Is](https://natemcguire.com/author/microservices-arent-the-answer): Why microservices solve an organizational problem rather than a technical one.
+- [Designing REST APIs That Don't Embarrass You](https://natemcguire.com/author/rest-api-design): Four recurring REST API design mistakes seen in real code reviews and how to avoid them.
+- [Your API Is the Product](https://natemcguire.com/author/apis-are-the-product): Treating APIs as a commercial product surface where breaking changes drive churn.
+- [The State of API Design](https://natemcguire.com/author/state-of-api-design-2023): Pragmatic comparison of REST, GraphQL, gRPC, and OpenAPI in production.
+- [Architecting a Telehealth Video App Without Burning Money](https://natemcguire.com/author/telehealth-video-architecture): Why teams should build on existing media infrastructure and focus engineering effort elsewhere.
+
+### MVPs and product building
+
+- [What an MVP Actually Is](https://natemcguire.com/author/what-is-mvp): Building the smallest thing needed to test one core assumption.
+- [Build an eCommerce MVP in a Weekend](https://natemcguire.com/author/build-ecommerce-mvp): Validating demand fast with off-the-shelf tools before committing months of engineering.
+- [How to Build an MVP](https://natemcguire.com/author/how-to-build-an-mvp): Practical scope reduction for getting a first product shipped.
+- [What You Actually Need Before Building an MVP](https://natemcguire.com/author/planning-an-mvp): Identifying the single riskiest assumption before writing a spec or roadmap.
+- [The Best Framework to Build an MVP Is the One You Already Know](https://natemcguire.com/author/mvp-frameworks): Choosing shipping speed over premature stack optimization.
+- [Re-reading The Lean Startup, Fifteen Years Later](https://natemcguire.com/author/lean-startup-review): What still holds up from The Lean Startup and what got distorted in practice.
+- [When Low-Code Is the Right Answer (and When It's a Trap)](https://natemcguire.com/author/low-code-prototyping): Knowing when low-code fits prototype discovery versus long-term product ownership.
+
+### Engineering leadership
+
+- [TDD in Practice, Not in Theory](https://natemcguire.com/author/tdd-in-practice): Distinguishing pragmatic tests-as-you-go engineering from rigid dogma.
+- [Agile Without the Theater](https://natemcguire.com/author/agile-without-the-theater): Measuring shorter feedback loops instead of process rituals.
+- [What CI/CD Actually Costs (and What It Saves)](https://natemcguire.com/author/ci-cd-actually): The operational math behind fewer rollbacks and reliable releases.
+- [Testing and Debugging: The Two Skills Senior Engineers Are Actually Paid For](https://natemcguire.com/author/testing-and-debugging): Lessons on production debugging and verification under pressure.
+- [Recruiting Engineers When Everyone Is Doing It Wrong](https://natemcguire.com/author/recruiting-engineers): Practical hiring lessons from recruiting hundreds of engineers at Mayven Studios.
+- [What It Actually Costs to Hire a Team of Developers](https://natemcguire.com/author/cost-to-hire-developers): Accounting for recruiting, ramp time, tooling, and turnover beyond base salary.
+
+### Remote work
+
+- [Building Digital Products With a Remote Team](https://natemcguire.com/author/remote-product-development): Async discipline and habits that make distributed product delivery work.
+- [How to Actually Communicate With a Remote Engineering Team](https://natemcguire.com/author/communicating-with-remote-teams): Writing-first operating practices refined across teams in 17 countries.
+
+## Speaking, projects, and profiles
+
+- [SXSW Panel: Modern Work: Finding Structure in an Officeless World](https://www.youtube.com/watch?v=aqCFTpvE4Q0): Talk on distributed teams and engineering culture
+- [Hifi](https://apps.apple.com/us/app/hifi-radio/id6824175373): Independent iOS app by Nate McGuire
+- [FilmDeck](https://apps.apple.com/us/app/filmdeck-camera/id6828779598): Independent iOS camera app by Nate McGuire
+- [LinkedIn](https://www.linkedin.com/in/natemcguire/)
+- [GitHub](https://github.com/natemcguire)
+- [X](https://x.com/natemcguire)
+- [Medium](https://medium.com/@natemcguire)
+- Contact: n@natemcguire.com
